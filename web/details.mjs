@@ -29,7 +29,25 @@ function share(){
  history.replaceState(null,'',url);
 }
 
+// Exact retail labels only. Keep in step with ISP Report Card's complaints.mjs.
+const networks=new Map([
+ ['Bell Canada',[577,'Bell Canada']],['TELUS Communications Inc.',[852,'TELUS']],
+ ['Rogers/Shaw',[812,'Rogers']],['Rogers Communications',[812,'Rogers']],
+ ['TekSavvy Solutions Inc.',[5645,'TekSavvy']],['Eastlink',[11260,'Eastlink']],
+ ['Vidéotron',[5769,'Vidéotron']],['Vidéotron ltée/Videotron Ltd',[5769,'Vidéotron']],
+ ['Beanfield',[21949,'Beanfield']],['Beanfield Metroconnect',[21949,'Beanfield']]
+]);
+function networkLink(){
+ const match=networks.get($('ip').value);
+ $('networkNote').hidden=!match;
+ if(!match)return;
+ const [asn,name]=match;
+ $('networkLink').textContent='See '+name+' (AS'+asn+') in ISP Report Card';
+ $('networkLink').href='https://coolcode.ca/ispreportcard/?asn='+asn+'#explorer';
+}
+
 function render(d,expanded=false){
+ networkLink();
  const group=all=>{
   const indexes=dims.map((id,i)=>d.dimensions[i].indexOf(all&&id==='ip'?'':$(id).value));
   return d.groups[[$('scope').value,...indexes].join(':')]||[0,{}];

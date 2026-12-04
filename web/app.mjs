@@ -127,6 +127,6 @@ async function start(){
  for(const id of ['localBrand','province','city','service'])$(id).onchange=localView;
  window.addEventListener('popstate',openComparison);
  $('file').onchange=openFile;$('clear').onclick=clearFile;openComparison();
- import('./details.mjs?v=1').then(m=>m.start(index)).catch(()=>{$('loadIssues').textContent='Could not open issue totals. Reload or use the official workbooks below.';});
+ import('./details.mjs?v=network1').then(m=>m.start(index)).catch(()=>{$('loadIssues').textContent='Could not open issue totals. Reload or use the official workbooks below.';});
 }
 start().catch(()=>{$('edition').textContent='Unable to load the comparison. Open the report source below or reload.';});

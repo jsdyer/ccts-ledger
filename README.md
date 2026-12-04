@@ -5,7 +5,7 @@
 [Contains information licensed by CCTS under its data license.](https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence)
 
 <!-- coolcode:guide -->
-Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years.
+Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to one related network in ISP Report Card. Its measurements cover a separate period.
 <!-- /coolcode:guide -->
 
 [Try the BC wireless example](https://coolcode.ca/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&place=British+Columbia&line=Wireless#issues). The monthly collector groups each issues workbook by scope, provider, province and service, counting distinct complaint references again for each combination. Never sum these overlapping reference counts. Shares use all matching issue rows across categories. The benchmark includes the selected provider. Workbook names follow each annual edition.

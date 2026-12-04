@@ -38,6 +38,8 @@ def main():
                 assert "36 days" in page.inner_text("#elapsed")
                 page.click("#example")
                 page.select_option("#ip", "TELUS Communications Inc.")
+                assert page.get_attribute('#networkLink','href') == 'https://coolcode.ca/ispreportcard/?asn=852#explorer'
+                assert page.is_visible('#networkNote')
                 assert "1,277 issues across 691" in page.inner_text("#issueCount")
                 assert "Incorrect Charge" in page.inner_text("#rank")
                 assert page.locator(".benchmark").count() == 6
@@ -52,6 +54,7 @@ def main():
                 assert all(r["category"] == "Billing" and r["attribution"] == snapshot["attribution"] for r in issues)
                 assert issues[0]["rows"] == "229" and issues[0]["allCategoriesTotal"] == "1277"
                 page.click("#resetIssues")
+                assert not page.is_visible('#networkNote')
                 page.select_option("#scope", "Out-of-mandate")
                 assert "7,925 issues" in page.inner_text("#issueCount")
                 page.click("#resetIssues")

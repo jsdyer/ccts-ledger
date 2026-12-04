@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=issues1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=network1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ccts-ledger/">
 <meta property="og:title" content="CCTS Ledger · Canadian telecom complaints by provider">
 <meta property="og:description" content="{{DESCRIPTION}}">
@@ -22,6 +22,7 @@
 <p class="fine">CCTS can consider some issues and exclude others in the same complaint. Try both scopes separately. N/A means the workbook supplies no usable location.</p>
 <p><button id="example">Try wireless in BC</button> <button id="resetIssues">Reset filters</button></p>
 <p id="issueCount" role="status"></p>
+<p class="fine" id="networkNote" hidden><a id="networkLink"></a> · Network measurements cover a single network and a separate period. A retail brand may use several networks.</p>
 <div id="hasIssues">
 <label>Explore a category<select id="topic"></select></label>
 <h3>Most common issues</h3>
