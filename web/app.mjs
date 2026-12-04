@@ -44,11 +44,19 @@ async function openFile(){
  catch{finish();$('localStatus').textContent='File could not be opened.';}
 }
 async function start(){
- index=await data('./data/index.json');
+ index=await data('./data/index.json?v=credit1');
+ const credit=$('data-credit');
+ if(index.attribution!==credit.textContent || index.licenseUrl!==credit.href)throw Error('Check the CCTS credit');
  $('edition').textContent=index.count+' provider-year records · '+index.first+' to '+index.latest+' · Retrieved '+index.retrieved;
  select('period',[...index.editions].reverse().map(e=>[String(e.year),(e.year-1)+'–'+e.year]));
  for(const id of ['period','brand','metric'])$(id).onchange=show;
- $('export').onclick=()=>download('ccts-'+edition.year+'.csv',toCsv([Object.keys(edition.brands[0]),...edition.brands.map(r=>Object.values(r))]));
+ $('export').onclick=()=>{
+  const fields=Object.keys(edition.brands[0]);
+  const header=[...fields,'reportStart','reportEnd','sourceUrl','attribution','licenseUrl'];
+  const credit=[edition.start,edition.end,edition.url,index.attribution,index.licenseUrl];
+  const rows=edition.brands.map(row=>[...fields.map(key=>row[key]),...credit]);
+  download('ccts-'+edition.year+'.csv',toCsv([header,...rows]));
+ };
  for(const id of ['localBrand','province','city','service'])$(id).onchange=localView;
  $('file').onchange=openFile;$('clear').onclick=clearFile;show();
 }

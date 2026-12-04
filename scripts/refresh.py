@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from lxml import html
+from attribution import credited
 
 ROOT=Path(__file__).resolve().parents[1]
 def fetch(url):
@@ -42,7 +43,7 @@ def main():
     data={'retrieved':current.date().isoformat(),'count':sum(len(e['brands']) for e in editions),'first':editions[0]['start'],'latest':editions[-1]['end'],'editions':editions}
     out=ROOT/'web/data/index.json'
     if out.exists() and data['latest']<json.loads(out.read_text())['latest']:raise ValueError('Source coverage regressed')
-    out.with_suffix('.tmp').write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n')
+    out.with_suffix('.tmp').write_text(json.dumps(credited(data),ensure_ascii=False,indent=1)+'\n')
     out.with_suffix('.tmp').replace(out)
     print('Loaded',data['count'],'provider-year rows',data['latest'])
 if __name__=='__main__':main()

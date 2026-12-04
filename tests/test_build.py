@@ -6,6 +6,7 @@ import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
+from attribution import credited
 
 
 class BuildTests(unittest.TestCase):
@@ -33,6 +34,22 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_saved_and_refreshed_data_keep_the_published_credit(self):
+        build(self.root)
+        path = self.root / "web/data/index.json"
+        saved = json.loads(path.read_text())
+        notice = "Contains information licensed by CCTS under its data license."
+        url = "https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence"
+        self.assertEqual(credited({}), {"attribution": notice, "licenseUrl": url})
+        self.assertEqual(saved, credited(saved))
+        page = (self.root / "dist/index.html").read_text()
+        self.assertIn(f'href="{url}">{notice}</a>', page)
+        self.assertIn(f'[{notice}]({url})', (self.root / "README.md").read_text())
+        del saved["attribution"]
+        path.write_text(json.dumps(saved))
+        with self.assertRaisesRegex(ValueError, "CCTS data credit"):
+            build(self.root)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

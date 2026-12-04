@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import csv, json
 import shutil
 import tempfile
 import threading
@@ -30,6 +31,22 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#bars .row")
+                snapshot = json.loads((ROOT / "dist/data/index.json").read_text())
+                credit = page.locator("#data-credit")
+                assert credit.is_visible() and credit.inner_text() == snapshot["attribution"]
+                assert credit.get_attribute("href") == snapshot["licenseUrl"]
+                for edition in snapshot["editions"]:
+                    page.select_option("#period", str(edition["year"]))
+                    with page.expect_download() as download:
+                        page.click("#export")
+                    with download.value.path().open(encoding="utf-8", newline="") as stream:
+                        rows = list(csv.DictReader(stream))
+                    assert len(rows) == len(edition["brands"])
+                    for row, brand in zip(rows, edition["brands"]):
+                        assert row["brand"] == brand["brand"] and int(row["accepted"]) == brand["accepted"]
+                        assert row["sourceUrl"] == edition["url"]
+                        assert (row["reportStart"], row["reportEnd"]) == (edition["start"], edition["end"])
+                        assert all(row[k] == snapshot[k] for k in ("attribution", "licenseUrl"))
                 page.select_option("#period","2025")
                 page.select_option("#brand","Rogers/Shaw")
                 assert "6,485" in page.locator("#metrics").inner_text()

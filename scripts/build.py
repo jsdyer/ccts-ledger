@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+from attribution import NOTICE, LICENCE, credited
 import json
 from pathlib import Path
 import re
@@ -53,6 +54,10 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        snapshot = json.loads((stage / "data/index.json").read_text(encoding="utf-8"))
+        if snapshot != credited(snapshot):
+            raise ValueError("Missing or changed CCTS data credit")
+        page = page.replace("{{CCTS_NOTICE}}", escape(NOTICE)).replace("{{CCTS_LICENSE}}", escape(LICENCE))
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:
