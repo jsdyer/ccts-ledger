@@ -52,6 +52,9 @@ def main():
                 assert "6,485" in page.locator("#metrics").inner_text()
                 page.select_option("#metric","resolution")
                 assert "87.9%" in page.locator("#history").inner_text()
+                assert page.locator("#metrics span").first.inner_text() == "Resolution rate"
+                assert "metric=resolution" in page.url
+                assert page.locator("#bars .fill").first.evaluate("el=>parseFloat(el.style.width)") == float(page.locator("#bars .number").first.inner_text().rstrip("%"))
                 assert page.locator("#issuefile").get_attribute("href").endswith(".xlsx")
                 page.select_option("#period","2024")
                 assert page.input_value("#brand") == "Rogers/Shaw"
@@ -89,6 +92,7 @@ def main():
                 assert "2 issue rows across 1 distinct complaint" in page.locator("#localCount").inner_text()
                 page.click("#clear")
                 assert page.locator("#local").is_hidden()
+                assert page.locator("#localBrand option, #localRows .row").count() == 0
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

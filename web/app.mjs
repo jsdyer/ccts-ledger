@@ -1,4 +1,4 @@
-import {$,el,select,stats,bars,data,link,download,toCsv,number} from './ui.mjs';
+import {$,el,select,stats,bars,data,link,download,toCsv,number} from './ui.mjs?v=scale3';
 import {definitions,valueText,series,brandKey,entry,issueTotals} from './model.mjs?v=history2';
 let index,edition,currentFile,worker;
 const optionPairs=values=>[...new Set(values.filter(Boolean))].sort().map(v=>[v,v]);
@@ -30,7 +30,9 @@ function show(){
  $('brandTitle').textContent=provider+' · '+period(edition);
  $('missing').hidden=Boolean(r);
  $('missing').textContent=r?'':'No separate entry for '+provider+' in this year’s comparison. See the other years below or select another provider.';
- stats(r?[['Accepted complaints',number(r.accepted)],['Share of accepted complaints',valueText(r.share,'share')],['Resolution rate',valueText(r.resolution,'resolution')]]:[]);
+ const measures=[metric,...['accepted','closed','share','resolution','escalation'].filter(key=>key!==metric)];
+ const labels=new Map([...$('metric').options].map(o=>[o.value,o.text]));
+ stats(r?measures.map(key=>[labels.get(key),valueText(r[key],key)]):[]);
  const grouped=['Rogers','Shaw','Rogers/Shaw'].includes(provider);
  $('basis').textContent=definitions[metric]+(grouped?' CCTS listed Rogers and Shaw separately before 2024–2025. Their combined entry has its own history.':'');
  $('report').href=edition.url;
@@ -39,19 +41,25 @@ function show(){
  historyChart(provider,metric);
  $('count').textContent=period(edition)+' · '+$('metric').selectedOptions[0].text+' for the ten leading entries by accepted complaints. Select a provider to see its history.';
  const ranked=[...edition.brands].sort((a,b)=>b[metric]-a[metric]);
- bars('bars',ranked.map(b=>[b.brand,b[metric]]),n=>valueText(n,metric));
+ bars('bars',ranked.map(b=>[b.brand,b[metric]]),n=>valueText(n,metric),['share','resolution','escalation'].includes(metric)?100:undefined);
  [...$('bars').children].forEach((row,i)=>{
   const brand=ranked[i].brand;
   const button=el('button',brand);
   button.type='button';button.setAttribute('aria-pressed',String(brandKey(brand)===provider));
   button.onclick=()=>{
-   $('brand').value=brandKey(brand);show();$('brandTitle').focus();
+   $('linkNotice').hidden=true;$('brand').value=brandKey(brand);show();$('brandTitle').focus();
    $('comparison').scrollIntoView();
   };
   row.firstChild.replaceWith(button);
  });
  const params=new URLSearchParams({year:edition.year,provider,metric});
  $('share').href='?'+params+'#comparison';
+ $('copyStatus').textContent='';
+ if ($('linkNotice').hidden) {
+  const url=new URL(location.href);
+  for(const [key,value] of params)url.searchParams.set(key,value);
+  history.replaceState(null,'',url);
+ }
 }
 function openComparison(){
  const params=new URLSearchParams(location.search);
@@ -75,6 +83,7 @@ function localView(){
 }
 function clearFile(){
  worker?.terminate();worker=null;currentFile=null;$('file').value='';$('local').hidden=true;$('localStatus').textContent='';
+ for(const id of ['localBrand','province','city','service','localCount','unnamed','localRows'])$(id).replaceChildren();
 }
 async function openFile(){
  const f=$('file').files[0];if(!f)return;clearFile();$('localStatus').textContent='Reading '+f.name+' locally…';
@@ -93,7 +102,7 @@ async function openFile(){
  };
  currentWorker.onerror=()=>{if(worker===currentWorker){finish();$('localStatus').textContent='The workbook could not be read. Try the official download above.';}};
  try{const bytes=await f.arrayBuffer();if(worker===currentWorker)currentWorker.postMessage(bytes,[bytes]);}
- catch{finish();$('localStatus').textContent='File could not be opened.';}
+ catch{if(worker!==currentWorker)return;finish();$('localStatus').textContent='File could not be opened.';}
 }
 async function start(){
  index=await data('./data/index.json?v=credit1');
@@ -104,6 +113,10 @@ async function start(){
  const names=new Set([...index.editions].reverse().flatMap(e=>e.brands.map(r=>brandKey(r.brand))));
  select('brand',[...names].map(name=>[name,name]));
  for(const id of ['period','brand','metric'])$(id).onchange=()=>{$('linkNotice').hidden=true;show();};
+ $('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('share').href);$('copyStatus').textContent='Comparison link copied.';}
+  catch{$('copyStatus').textContent='Copy the comparison link beside this button.';}
+ };
  $('export').onclick=()=>{
   const fields=Object.keys(edition.brands[0]);
   const header=[...fields,'reportStart','reportEnd','sourceUrl','attribution','licenseUrl'];
@@ -112,6 +125,7 @@ async function start(){
   download('ccts-'+edition.year+'.csv',toCsv([header,...rows]));
  };
  for(const id of ['localBrand','province','city','service'])$(id).onchange=localView;
+ window.addEventListener('popstate',openComparison);
  $('file').onchange=openFile;$('clear').onclick=clearFile;openComparison();
 }
 start().catch(()=>{$('edition').textContent='Unable to load the comparison. Open the report source below or reload.';});
