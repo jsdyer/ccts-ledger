@@ -49,8 +49,9 @@ export async function readWorkbook(buffer){
    columns=keys;continue;
   }
   const val=field=>values[columns[field]]||'';
-  if(!val('Complaint')||!val('Service Provider'))continue;
-  rows.push([val('Complaint'),val('Service Provider'),val('Province'),val('Line of Business'),(type==='issues'?val('Primary Category'):(val('Status')||val('Closed')))||'Unspecified',val('City/Area')]);
+  // Some 2023–24 issues have a complaint ID but no published provider.
+  if(!val('Complaint'))continue;
+  rows.push([val('Complaint'),val('Service Provider')||'Provider not listed',val('Province'),val('Line of Business'),(type==='issues'?val('Primary Category'):(val('Status')||val('Closed')))||'Unspecified',val('City/Area')]);
  }
  if(!rows.length)throw Error('The official annual workbook layout was not found.');
  return {type,rows};

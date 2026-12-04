@@ -1,4 +1,4 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the built CCTS Ledger at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -53,10 +53,26 @@ def main():
                 page.select_option("#metric","resolution")
                 assert "87.9%" in page.locator("#history").inner_text()
                 assert page.locator("#issuefile").get_attribute("href").endswith(".xlsx")
+                page.select_option("#period","2024")
+                assert page.input_value("#brand") == "Rogers/Shaw"
+                assert page.is_visible("#missing") and not page.inner_text("#metrics")
+                page.get_by_role("button",name="Videotron",exact=True).click()
+                assert page.input_value("#brand") == "Vidéotron"
+                assert "Published as Videotron" in page.inner_text("#history")
+                assert page.locator("#history .fill").count() == 3
+                assert page.locator("#history a").evaluate_all("(links)=>links.map(a=>a.href)") == [e["url"] for e in snapshot["editions"]]
+                page.click("#share")
+                page.reload()
+                page.wait_for_selector("#history .fill")
+                assert page.input_value("#brand") == "Vidéotron"
+                assert page.input_value("#period") == "2024"
+                assert page.input_value("#metric") == "resolution"
+                page.goto(page.url.split("?")[0]+"?year=2001&provider=Unknown")
+                page.wait_for_selector("#linkNotice:visible")
                 import io, zipfile
                 package = io.BytesIO()
                 with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED) as archive:
-                    rows = [["Complaint","Service Provider","Primary Category","Province","Line of Business"],["a","Provider","Billing","Nova Scotia","Wireless"],["a","Provider","Service","Nova Scotia","Wireless"]]
+                    rows = [["Complaint","Service Provider","Primary Category","Province","Line of Business"],["a","Provider","Billing","Nova Scotia","Wireless"],["a","Provider","Service","Nova Scotia","Wireless"],["b","","Service","Nova Scotia","Wireless"]]
                     markup = "<worksheet><sheetData>"
                     for i, cells in enumerate(rows, 1):
                         markup += '<row r="%d">' % i
@@ -66,6 +82,10 @@ def main():
                     archive.writestr("xl/worksheets/sheet2.xml", markup + "</sheetData></worksheet>")
                 page.locator("#file").set_input_files({"name":"test.xlsx","mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","buffer":package.getvalue()})
                 page.wait_for_selector("#local:visible")
+                assert "3 issue rows across 2 distinct complaint" in page.inner_text("#localCount")
+                page.select_option("#localBrand","Provider not listed")
+                assert "1 issue row" in page.inner_text("#localCount")
+                page.select_option("#localBrand","Provider")
                 assert "2 issue rows across 1 distinct complaint" in page.locator("#localCount").inner_text()
                 page.click("#clear")
                 assert page.locator("#local").is_hidden()
