@@ -32,6 +32,29 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#bars .row")
                 snapshot = json.loads((ROOT / "dist/data/index.json").read_text())
+                page.wait_for_selector("#detail")
+                page.select_option("#iy", "2025")
+                page.wait_for_function("document.querySelector('#issueCount').textContent.includes('43,397') && !document.querySelector('#detail').hidden")
+                assert "36 days" in page.inner_text("#elapsed")
+                page.click("#example")
+                page.select_option("#ip", "TELUS Communications Inc.")
+                assert "1,277 issues across 691" in page.inner_text("#issueCount")
+                assert "Incorrect Charge" in page.inner_text("#rank")
+                assert page.locator(".benchmark").count() == 6
+                page.select_option("#topic", "Billing")
+                page.goto(page.locator("#permalink").evaluate("a=>a.href"))
+                page.wait_for_selector("#detail")
+                assert page.input_value("#topic") == "Billing"
+                with page.expect_download() as download:
+                    page.click("#exportIssues")
+                with download.value.path().open(encoding="utf-8", newline="") as stream:
+                    issues = list(csv.DictReader(stream))
+                assert all(r["category"] == "Billing" and r["attribution"] == snapshot["attribution"] for r in issues)
+                assert issues[0]["rows"] == "229" and issues[0]["allCategoriesTotal"] == "1277"
+                page.click("#resetIssues")
+                page.select_option("#scope", "Out-of-mandate")
+                assert "7,925 issues" in page.inner_text("#issueCount")
+                page.click("#resetIssues")
                 credit = page.locator("#data-credit")
                 assert credit.is_visible() and credit.inner_text() == snapshot["attribution"]
                 assert credit.get_attribute("href") == snapshot["licenseUrl"]

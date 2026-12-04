@@ -108,7 +108,7 @@ async function start(){
  index=await data('./data/index.json?v=credit1');
  const credit=$('data-credit');
  if(index.attribution!==credit.textContent || index.licenseUrl!==credit.href)throw Error('Check the CCTS credit');
- $('edition').textContent=index.count+' provider-year records · '+index.first+' to '+index.latest+' · Retrieved '+index.retrieved;
+ $('edition').textContent='Annual reports from '+index.first+' to '+index.latest+' · Last checked '+index.retrieved;
  select('period',[...index.editions].reverse().map(e=>[String(e.year),(e.year-1)+'–'+e.year]));
  const names=new Set([...index.editions].reverse().flatMap(e=>e.brands.map(r=>brandKey(r.brand))));
  select('brand',[...names].map(name=>[name,name]));
@@ -127,5 +127,6 @@ async function start(){
  for(const id of ['localBrand','province','city','service'])$(id).onchange=localView;
  window.addEventListener('popstate',openComparison);
  $('file').onchange=openFile;$('clear').onclick=clearFile;openComparison();
+ import('./details.mjs?v=1').then(m=>m.start(index)).catch(()=>{$('loadIssues').textContent='Could not open issue totals. Reload or use the official workbooks below.';});
 }
 start().catch(()=>{$('edition').textContent='Unable to load the comparison. Open the report source below or reload.';});

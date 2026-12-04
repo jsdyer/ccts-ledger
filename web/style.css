@@ -19,3 +19,18 @@
  .metrics>div{display:flex;align-items:baseline;gap:.5rem;border-top:1px solid var(--line);padding:.4rem 0}
  .metrics .metric{min-width:4.5rem}
 }
+.hero{padding-block:1.4rem}
+.jumps a{display:inline-block;padding-block:.4rem}
+#issues .filters{margin-block:.8rem}
+#issues select{width:100%}
+#issues>label,#hasIssues>label{max-width:26rem}
+#issueCount{font-size:1.18rem;font-weight:650}
+#timing,.compareTitle{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.4rem}
+#timing details{margin:.8rem 0}
+.opsColumns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.issueRow{margin:1rem 0;overflow-wrap:anywhere}
+.issueLine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;font-variant-numeric:tabular-nums}
+.issueRow .track{position:relative;margin:.32rem 0;overflow:visible}
+.benchmark{position:absolute;top:-.18rem;bottom:-.18rem;border-left:3px solid #946012;box-shadow:0 0 0 1px white}
+#issues button{margin-block:.25rem}
+#issues .row{overflow-wrap:anywhere}

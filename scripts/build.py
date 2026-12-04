@@ -2,6 +2,7 @@
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
 from attribution import NOTICE, LICENCE, credited
+import gzip
 import json
 from pathlib import Path
 import re
@@ -57,6 +58,14 @@ def build(root=ROOT):
         snapshot = json.loads((stage / "data/index.json").read_text(encoding="utf-8"))
         if snapshot != credited(snapshot):
             raise ValueError("Missing or changed CCTS data credit")
+        for edition in snapshot['editions']:
+            packed = stage / 'data' / f"summary-{edition['year']}.json.gz"
+            content = gzip.decompress(packed.read_bytes())
+            table = json.loads(content)
+            if table != credited(table) or table['year'] != edition['year'] or table['sources'] != edition['workbooks']:
+                raise ValueError('Check CCTS summary period, sources and credit')
+            packed.with_suffix('').write_bytes(content)
+            packed.unlink()
         page = page.replace("{{CCTS_NOTICE}}", escape(NOTICE)).replace("{{CCTS_LICENSE}}", escape(LICENCE))
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"

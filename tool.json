@@ -1,7 +1,7 @@
 {
   "id": "ccts-ledger",
   "title": "CCTS Ledger",
-  "description": "Compare telecom providers across CCTS annual reports and examine the issues raised in an official workbook privately.",
+  "description": "See what Canadian telecom customers complained about by provider, province and service. Compare common issues, time to closure and resolution rates.",
   "category": "explorers",
   "tags": [
     "telecom",
@@ -18,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "CCTS annual reports supply provider counts and outcome rates. Local files add the issue detail from its downloadable workbooks.",
+    "detail": "Annual CCTS workbooks supply issue and timing summaries. Compare ten leading providers per report or explore city records privately in your browser.",
     "cadence": "Monthly",
     "probes": [
       {
