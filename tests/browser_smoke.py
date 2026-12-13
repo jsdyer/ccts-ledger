@@ -128,6 +128,11 @@ def main():
                     page.click('#world-tab')
                     page.wait_for_selector('#world-ready')
                     assert page.locator('#domestic').is_hidden()
+                    if width==1280:
+                        # Switching tabs preserved the phone comparison from the narrow viewport.
+                        assert page.input_value('#world-other')=='phone'
+                        assert page.input_value('#world-scale')=='counts'
+                        page.locator('#world-examples button').first.click()
                     assert '23,647' in page.inner_text('#world-results')
                     assert '57,592' in page.inner_text('#world-results')
                     page.select_option('#world-other','phone')
