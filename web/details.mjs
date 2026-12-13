@@ -24,6 +24,7 @@ function share(){
  for(const key of ['iy',...filters])if($(key).value)params.set(key,$(key).value);
  $('permalink').href='?'+params+'#issues';
  const url=new URL(location.href);
+ if(url.searchParams.get("view")==="international")return;
  for(const key of ['iy',...filters])url.searchParams.delete(key);
  for(const [key,value] of params)url.searchParams.set(key,value);
  history.replaceState(null,'',url);

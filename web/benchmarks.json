@@ -1,0 +1,130 @@
+{
+  "all": {
+    "2020": [
+      286890,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2021": [
+      290624,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2022": [
+      262272,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2023": [
+      257097,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2024": [
+      303265,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2025": [
+      287531,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ]
+  },
+  "phone": {
+    "2020": [
+      198720,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2021": [
+      213398,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2022": [
+      184910,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2023": [
+      169161,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2024": [
+      208647,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2025": [
+      216961,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ]
+  },
+  "internet": {
+    "2020": [
+      45849,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2021": [
+      42872,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2022": [
+      52013,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2023": [
+      59950,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2024": [
+      57324,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2025": [
+      46967,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ]
+  },
+  "tv": {
+    "2020": [
+      35905,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2021": [
+      25128,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2022": [
+      18495,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2023": [
+      20181,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2024": [
+      25779,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ],
+    "2025": [
+      15522,
+      "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+      "2026-12-10"
+    ]
+  }
+}

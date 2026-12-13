@@ -1,11 +1,53 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=network1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=international1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ccts-ledger/">
 <meta property="og:title" content="CCTS Ledger · Canadian telecom complaints by provider">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://coolcode.ca/ccts-ledger/">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="./international.css">
+<script type="module" src="./international.mjs"></script>
 </head><body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to records</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Project guide ↗</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p><div id="edition" role="status">Opening records…</div></div></header><main id="main">
 <p class="credit"><a id="data-credit" href="{{CCTS_LICENSE}}">{{CCTS_NOTICE}}</a></p>
+<div class="ledger-nav" id="ledger-nav" role="group" aria-label="Choose a ledger view" hidden>
+  <button id="canada-tab" type="button" aria-controls="domestic" aria-pressed="true">Canada</button>
+  <button id="world-tab" type="button" aria-controls="international" aria-pressed="false">International</button>
+</div>
+<section id="international" hidden aria-labelledby="world-heading">
+  <h2 id="world-heading">International comparisons</h2>
+  <p id="world-state" role="status">Opening the annual figures…</p>
+  <div id="world-ready" hidden>
+    <p id="world-intro"></p>
+    <div id="world-examples" class="world-flex" role="group" aria-label="Try a comparison"></div>
+    <div class="world-controls">
+      <label>Canada<select id="world-ca"></select></label>
+      <label>Compare with<select id="world-other"></select></label>
+      <label>From year ending<select id="world-first"></select></label>
+      <label>To year ending<select id="world-last"></select></label>
+    </div>
+    <p id="world-warning"></p>
+    <p id="world-direction" role="status"></p>
+    <div id="world-results" aria-live="polite" aria-atomic="true"></div>
+    <div class="world-flex world-head">
+      <h3 id="world-years"></h3>
+      <label>Bar scale<select id="world-scale">
+        <option value="index">Change · first year = 100</option>
+        <option value="counts">Number of records</option>
+      </select></label>
+    </div>
+    <p id="world-scale-note"></p>
+    <div id="world-chart"></div>
+    <div class="world-flex world-actions">
+      <button type="button" id="world-copy">Copy comparison link</button>
+      <a id="world-link">Open this comparison</a>
+      <span id="world-copy-state" role="status"></span>
+    </div>
+    <h3 id="world-sources">Sources and coverage</h3>
+    <p id="world-notes"></p>
+    <p id="world-credit"></p>
+    <p>Only the public series, years and scale appear in the comparison link. The figures load from this site. Follow a linked number to check its source.</p>
+  </div>
+</section>
+<div id="domestic">
 <p class="jumps"><a href="#issues">Complaint topics</a> · <a href="#timing">Time to conclusion</a> · <a href="#comparison">Compare leading providers</a> · <a href="#private">Explore a city</a></p>
 <section id="issues" class="paper">
 <h2>What are people complaining about?</h2>
@@ -50,5 +92,5 @@
 <section class="filters" id="comparison"><label>Report ending July 31<select id="period"></select></label><label>Selected provider<select id="brand"></select></label><label>Comparison measure<select id="metric"><option value="accepted">Accepted complaints</option><option value="share">Share of accepted complaints</option><option value="closed">Concluded complaints</option><option value="resolution">Resolution rate</option><option value="escalation">Escalation rate</option></select></label></section><section class="paper"><div class="head"><h2 id="brandTitle" tabindex="-1"></h2><a id="report">Official provider table ↗</a></div><p id="missing" role="status" hidden></p><div id="metrics" class="metrics"></div><p id="basis"></p><h3 id="historyTitle">Across report years</h3>
 <div id="history"></div>
 <p class="fine">Percentage charts run from 0% to 100%. Each year links to the published table. A missing entry has no value in this comparison.</p>
-<p><button type="button" id="copy">Copy comparison link</button> <a id="share">Link to this provider, year and measure</a></p><p id="copyStatus" role="status"></p><p class="fine">The link includes only these three public choices. Your workbook and local filters stay on this device.</p></section><section class="paper"><div class="head"><h2>Leading providers</h2><button id="export">Export all ten (CSV)</button></div><p class="fine">The CSV includes the report source and <a href="{{CCTS_LICENSE}}">CCTS data licence</a>.</p><p>Complaint counts depend in part on provider size. CCTS does not give matching subscriber counts here, so these figures cannot tell you the odds of a customer complaining.</p><p id="count"></p><div id="bars"></div></section><section class="paper" id="private"><h2>Explore a city or area privately</h2><p>Choose the issues workbook for provider, service, province and issue categories. The operational workbook groups records by provider and status, including complaints accepted before the report year. Files are read on your device.</p><h3 id="workbookYear">Official downloads</h3><p><a id="issuefile">Download the issues workbook ↗</a> · <a id="opsfile">Download operational statistics ↗</a></p><label>Open an official .xlsx file<input type="file" id="file" accept=".xlsx"></label><p class="fine">See the workbook’s Licence and Notes sheet and the <a href="{{CCTS_LICENSE}}">CCTS data licence under Open Data</a>.</p><p id="localStatus" role="status"></p><div id="local" hidden><div class="filters"><label>Provider<select id="localBrand"></select></label><label>Province or territory<select id="province"></select></label><label>City or area<select id="city"></select></label><label>Service<select id="service"></select></label></div><p id="localCount" role="status"></p><p id="unnamed"></p><div id="localRows"></div><button type="button" id="clear">Clear local workbook</button></div></section><section class="method"><h2>Sources and coverage</h2><p>CoolCode is an independent project. <a href="./data/index.json">Download the comparison data (JSON)</a>. The <a href="{{CCTS_LICENSE}}">CCTS licence</a> covers the source information.</p><p>The public comparison covers ten leading provider entries per annual report. A provider outside that list has an unavailable annual value. The history joins Videotron and Vidéotron across the spelling change. The annual chart and CSV retain the published spelling. Preserve the report’s brand grouping when comparing years, especially Rogers, Shaw and Rogers/Shaw. Subscriber counts with matching periods and brand scope are unavailable in these reports.</p><p><a href="https://www.ccts-cprst.ca/codes-stats-and-reports/ccts-reports/annual-and-mid-year-reports/">Commission for Complaints for Telecom-television Services ↗</a></p></section></main><footer><p>By Jeffrey Dyer · <a href="https://coolcode.ca/report/?tool=ccts-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+<p><button type="button" id="copy">Copy comparison link</button> <a id="share">Link to this provider, year and measure</a></p><p id="copyStatus" role="status"></p><p class="fine">The link includes only these three public choices. Your workbook and local filters stay on this device.</p></section><section class="paper"><div class="head"><h2>Leading providers</h2><button id="export">Export all ten (CSV)</button></div><p class="fine">The CSV includes the report source and <a href="{{CCTS_LICENSE}}">CCTS data licence</a>.</p><p>Complaint counts depend in part on provider size. CCTS does not give matching subscriber counts here, so these figures cannot tell you the odds of a customer complaining.</p><p id="count"></p><div id="bars"></div></section><section class="paper" id="private"><h2>Explore a city or area privately</h2><p>Choose the issues workbook for provider, service, province and issue categories. The operational workbook groups records by provider and status, including complaints accepted before the report year. Files are read on your device.</p><h3 id="workbookYear">Official downloads</h3><p><a id="issuefile">Download the issues workbook ↗</a> · <a id="opsfile">Download operational statistics ↗</a></p><label>Open an official .xlsx file<input type="file" id="file" accept=".xlsx"></label><p class="fine">See the workbook’s Licence and Notes sheet and the <a href="{{CCTS_LICENSE}}">CCTS data licence under Open Data</a>.</p><p id="localStatus" role="status"></p><div id="local" hidden><div class="filters"><label>Provider<select id="localBrand"></select></label><label>Province or territory<select id="province"></select></label><label>City or area<select id="city"></select></label><label>Service<select id="service"></select></label></div><p id="localCount" role="status"></p><p id="unnamed"></p><div id="localRows"></div><button type="button" id="clear">Clear local workbook</button></div></section><section class="method"><h2>Sources and coverage</h2><p>CoolCode is an independent project. <a href="./data/index.json">Download the comparison data (JSON)</a>. The <a href="{{CCTS_LICENSE}}">CCTS licence</a> covers the source information.</p><p>The public comparison covers ten leading provider entries per annual report. A provider outside that list has an unavailable annual value. The history joins Videotron and Vidéotron across the spelling change. The annual chart and CSV retain the published spelling. Preserve the report’s brand grouping when comparing years, especially Rogers, Shaw and Rogers/Shaw. Subscriber counts with matching periods and brand scope are unavailable in these reports.</p><p><a href="https://www.ccts-cprst.ca/codes-stats-and-reports/ccts-reports/annual-and-mid-year-reports/">Commission for Complaints for Telecom-television Services ↗</a></p></section></div></main><footer><p>By Jeffrey Dyer · <a href="https://coolcode.ca/report/?tool=ccts-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>

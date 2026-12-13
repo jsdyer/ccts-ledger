@@ -1,7 +1,7 @@
 {
   "id": "ccts-ledger",
   "title": "CCTS Ledger",
-  "description": "See what Canadian telecom customers complained about by provider, province and service. Compare common issues, time to closure and resolution rates.",
+  "description": "Explore Canadian telecom complaints by provider, province and service. Compare annual trends with Australia and the US.",
   "category": "explorers",
   "tags": [
     "telecom",
@@ -9,7 +9,10 @@
     "CCTS",
     "provider",
     "Bell",
-    "TELUS"
+    "TELUS",
+    "international",
+    "TIO",
+    "FCC"
   ],
   "icon": "messages-square",
   "url": "/ccts-ledger/",
@@ -18,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Annual CCTS workbooks supply issue and timing summaries. Compare ten leading providers per report or explore city records privately in your browser.",
+    "detail": "Monthly checks of CCTS reports and workbooks. Separate annual comparisons use reviewed CCTS, Australian TIO and US FCC figures.",
     "cadence": "Monthly",
     "probes": [
       {

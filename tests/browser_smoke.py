@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import csv, json
+import csv, json, os
 import shutil
 import tempfile
 import threading
@@ -25,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -123,6 +123,29 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                for width in [320,1280]:
+                    page.set_viewport_size({"width":width,"height":880})
+                    page.click('#world-tab')
+                    page.wait_for_selector('#world-ready')
+                    assert page.locator('#domestic').is_hidden()
+                    assert '23,647' in page.inner_text('#world-results')
+                    assert '57,592' in page.inner_text('#world-results')
+                    page.select_option('#world-other','phone')
+                    page.select_option('#world-first','2024')
+                    page.select_option('#world-scale','counts')
+                    assert 'abroad=phone' in page.url and 'chart=counts' in page.url
+                    assert page.locator('.world-year').count()==2
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    before=page.inner_text('#world-chart')
+                    page.reload(wait_until='domcontentloaded',timeout=90000)
+                    page.wait_for_selector('#world-ready')
+                    assert page.inner_text('#world-chart')==before
+                    page.click('#canada-tab')
+                    assert page.locator('#domestic').is_visible()
+                    page.go_back()
+                    page.wait_for_selector('#world-ready')
+                    assert page.inner_text('#world-chart')==before
+                    page.click("#canada-tab")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: published records, interactive filters and mobile layout")

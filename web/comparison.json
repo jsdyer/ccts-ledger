@@ -1,0 +1,160 @@
+{
+  "question": "Did telecom complaints move in the same direction abroad?",
+  "scope": "Compare how each system changed. Customer bases, service coverage and complaint rules differ. These figures cannot tell you the odds of a customer complaining.",
+  "caveat": "Canadian totals cover all providers in CCTS annual reports. A complaint can raise multiple issues or close in a later year. The provider, issue and location filters on the Canada tab do not narrow these national totals.",
+  "noteURL": "https://www.ccts-cprst.ca/codes-stats-and-reports/ccts-reports/annual-and-mid-year-reports/",
+  "domestic": {
+    "accepted": {
+      "name": "CCTS",
+      "label": "Accepted complaints",
+      "end": 7,
+      "definition": "Canadian telecom and TV complaints accepted for handling. Counts individual complaints once, even when they involve several services.",
+      "points": {
+        "2023": [
+          14617,
+          "https://pub.ccts-cprst.ca/2022-2023-annual-report/year-at-a-glance/"
+        ],
+        "2024": [
+          20147,
+          "https://pub.ccts-cprst.ca/2023-2024-annual-report/year-at-a-glance/"
+        ],
+        "2025": [
+          23647,
+          "https://pub.ccts-cprst.ca/2024-2025-annual-report/year-at-a-glance/"
+        ]
+      }
+    },
+    "concluded": {
+      "name": "CCTS",
+      "label": "Concluded complaints",
+      "end": 7,
+      "definition": "Canadian telecom and TV complaints concluded in the year. Some began in earlier years. A conclusion can include closure without resolution.",
+      "points": {
+        "2020": [
+          15868,
+          "https://pub.ccts-cprst.ca/2019-2020-annual-report/year-at-a-glance/"
+        ],
+        "2021": [
+          17506,
+          "https://pub.ccts-cprst.ca/2020-2021-annual-report/year-at-a-glance/"
+        ],
+        "2022": [
+          12669,
+          "https://pub.ccts-cprst.ca/2021-2022-annual-report/year-at-a-glance/"
+        ],
+        "2023": [
+          13847,
+          "https://pub.ccts-cprst.ca/2022-2023-annual-report/year-at-a-glance/"
+        ],
+        "2024": [
+          19176,
+          "https://pub.ccts-cprst.ca/2023-2024-annual-report/year-at-a-glance/"
+        ],
+        "2025": [
+          22094,
+          "https://pub.ccts-cprst.ca/2024-2025-annual-report/year-at-a-glance/"
+        ]
+      }
+    }
+  },
+  "foreign": {
+    "tio": {
+      "name": "Australia · TIO",
+      "label": "Complaints",
+      "end": 6,
+      "definition": "Phone and internet complaints in the Telecommunications Industry Ombudsman reports. We use the 2024–25 report’s historical figure of 56,710 for 2023–24. The original release listed 56,718.",
+      "points": {
+        "2020": [
+          127151,
+          "https://assets.tio.com.au/files/2423929e78a565eaf4fc602f2172a28754be4ea0.pdf#page=70"
+        ],
+        "2021": [
+          119400,
+          "https://assets.tio.com.au/files/2423929e78a565eaf4fc602f2172a28754be4ea0.pdf#page=70"
+        ],
+        "2022": [
+          79534,
+          "https://assets.tio.com.au/files/2423929e78a565eaf4fc602f2172a28754be4ea0.pdf#page=70"
+        ],
+        "2023": [
+          66374,
+          "https://assets.tio.com.au/files/ae62b34ef9cf2bdeadaeb830150148e8082b38f1.pdf#page=83"
+        ],
+        "2024": [
+          56710,
+          "https://assets.tio.com.au/files/ae62b34ef9cf2bdeadaeb830150148e8082b38f1.pdf#page=83"
+        ],
+        "2025": [
+          57592,
+          "https://assets.tio.com.au/files/ae62b34ef9cf2bdeadaeb830150148e8082b38f1.pdf#page=83"
+        ]
+      }
+    },
+    "all": {
+      "name": "US · FCC",
+      "label": "All submissions",
+      "end": 12,
+      "definition": "The Federal Communications Commission counts all recorded submissions by creation year. This includes informal complaints and other submissions. People select the issue type. The FCC does not verify each allegation.",
+      "drawer": "fcc",
+      "metric": "all"
+    },
+    "phone": {
+      "name": "US · FCC",
+      "label": "Phone submissions",
+      "end": 12,
+      "definition": "The Federal Communications Commission counts entries marked Phone by creation year. This includes informal complaints and other submissions. People select the issue type. The FCC does not verify each allegation.",
+      "drawer": "fcc",
+      "metric": "phone"
+    },
+    "internet": {
+      "name": "US · FCC",
+      "label": "Internet submissions",
+      "end": 12,
+      "definition": "The Federal Communications Commission counts entries marked Internet by creation year. This includes informal complaints and other submissions. People select the issue type. The FCC does not verify each allegation.",
+      "drawer": "fcc",
+      "metric": "internet"
+    },
+    "tv": {
+      "name": "US · FCC",
+      "label": "TV submissions",
+      "end": 12,
+      "definition": "The Federal Communications Commission counts entries marked TV by creation year. This includes informal complaints and other submissions. People select the issue type. The FCC does not verify each allegation.",
+      "drawer": "fcc",
+      "metric": "tv"
+    }
+  },
+  "examples": [
+    [
+      "Australia since 2023",
+      "accepted",
+      "tio",
+      2023,
+      2025
+    ],
+    [
+      "Closures since 2020",
+      "concluded",
+      "tio",
+      2020,
+      2025
+    ],
+    [
+      "US internet reports",
+      "accepted",
+      "internet",
+      2024,
+      2025
+    ],
+    [
+      "US phone reports",
+      "accepted",
+      "phone",
+      2023,
+      2025
+    ]
+  ],
+  "credit": "Contains information licensed by CCTS under its data license. Australian figures from Telecommunications Industry Ombudsman annual reports 2021–22 and 2024–25. US figures from the Federal Communications Commission Consumer Help Center.",
+  "attribution": "Contains information licensed by CCTS under its data license.",
+  "licenseUrl": "https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence",
+  "licenseTitle": "CCTS data licence"
+}
