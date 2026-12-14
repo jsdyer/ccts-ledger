@@ -66,6 +66,10 @@ def main():
                 assert page.input_value('#with')=='Rogers/Shaw'
                 page.set_viewport_size({'width':320,'height':860})
                 page.click("#pairMore")
+                # Long slash-separated labels must wrap even with wider fallback fonts.
+                font = page.add_style_tag(content='#pairRows .issueLine {font: bold 20px monospace}')
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                font.evaluate('node=>node.remove()')
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 with page.expect_download() as download:
                     page.click("#pairExport")

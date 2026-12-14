@@ -65,7 +65,7 @@ main { padding-top: .8rem; }
 #pairStatus {color:var(--accent);font-weight:700;font-size:1.1rem}
 #pairRows {padding:0;list-style:none}
 #pairRows li {margin:1.15rem 0}
-#pairRows .issueLine {margin-bottom:.45rem}
+#pairRows .issueLine {margin-bottom:.45rem;overflow-wrap:anywhere}
 #pairRows .pairGrid>* {display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap;border-top-width:1px}
 #pairRows small {margin-left:auto}
 #pair details {margin-top:.55rem}
@@ -78,3 +78,4 @@ main { padding-top: .8rem; }
  #pairRows .pairGrid>* {display:grid;gap:.08rem;padding:.35rem .12rem;text-align:center;font-size:.88rem}
  #pairRows small {margin:auto}
 }
+.ledger-nav button, .year > * {overflow-wrap:anywhere}
