@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=international1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=pair1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ccts-ledger/">
 <meta property="og:title" content="CCTS Ledger · Canadian telecom complaints by provider">
 <meta property="og:description" content="{{DESCRIPTION}}">
@@ -51,20 +51,37 @@
 <p class="jumps"><a href="#issues">Complaint topics</a> · <a href="#timing">Time to conclusion</a> · <a href="#comparison">Compare leading providers</a> · <a href="#private">Explore a city</a></p>
 <section id="issues" class="paper">
 <h2>What are people complaining about?</h2>
-<p>Pick a provider or narrow the search to a service where you live. One complaint can raise several issues. These are concerns people raised, whether or not CCTS agreed.</p>
+<p>Choose two providers to find the largest differences in their issue mix. One complaint can raise several issues. These are concerns people raised, whether or not CCTS agreed.</p>
 <label>Reporting year (August to July)<select id="iy"></select></label>
 <p id="loadIssues" role="status">Opening the annual issue totals…</p>
 <div id="detail" hidden>
 <div class="filters">
 <label>Provider in workbook<select id="ip"></select></label>
+<label>Compare with<select id="with" disabled></select></label>
 <label>Province or territory<select id="place"></select></label>
 <label>Service<select id="line"></select></label>
 <label>CCTS scope<select id="scope"><option value="In-mandate">Within its mandate</option><option value="Out-of-mandate">Outside its mandate</option></select></label>
 </div>
 <p class="fine">CCTS can consider some issues and exclude others in the same complaint. Try both scopes separately. N/A means the workbook supplies no usable location.</p>
-<p><button id="example">Try wireless in BC</button> <button id="resetIssues">Reset filters</button></p>
+<p><button id="example">Try wireless in BC</button> <button id="pairExample">Compare BC internet providers</button> <button id="resetIssues">Reset filters</button></p>
+<section id="pair" hidden aria-labelledby="pairTitle">
+<h3 id="pairTitle">Issue shares by provider</h3>
+<p id="pairFilters" class="fine"></p>
+<div id="pairTotals" class="pairGrid"></div>
+<p id="pairStatus" role="status"></p>
+<div id="pairResult">
+<p class="fine">All categories, ranked by the gap between A and B. Each share uses that column’s total issue rows. The all-provider column includes both. One complaint can raise several issues. Subscriber counts are unavailable, so these percentages cannot measure customer risk.</p>
+<ol id="pairRows"></ol>
+<button id="pairMore" aria-controls="pairRows">Show all topics</button>
+<button id="pairExport">Download comparison (CSV)</button>
+<details><summary>How to check the differences</summary>
+<p>In the second sheet of the issues workbook, apply Province, Line of Business and Scope. For each Service Provider, divide the rows for a Primary Category and Issue (Rolled-Up) by all matching issue rows. Count distinct Complaint references separately. We take the absolute difference between shares, multiply by 100 and round once to show percentage points. Small totals can produce large gaps.</p></details>
+</div>
+</section>
+<p class="fine" id="networkNote" hidden><a id="networkLink"></a> · Network measurements cover a separate period. A retail brand may use several networks.</p>
+<p><a id="permalink">Share this selection</a> · <a id="rawIssues">CCTS issues workbook ↗</a></p>
+<h3 id="soloTitle" hidden></h3>
 <p id="issueCount" role="status"></p>
-<p class="fine" id="networkNote" hidden><a id="networkLink"></a> · Network measurements cover a single network and a separate period. A retail brand may use several networks.</p>
 <div id="hasIssues">
 <label>Explore a category<select id="topic"></select></label>
 <h3>Most common issues</h3>
@@ -73,10 +90,9 @@
 <button id="moreIssues" aria-expanded="false">Show all issues</button>
 <button id="exportIssues">Download issues (CSV)</button>
 </div>
-<p><a id="permalink">Share this selection</a> · <a id="rawIssues">CCTS issues workbook ↗</a></p>
 <section id="timing">
 <h2>How long did complaints take?</h2>
-<p id="opsFor"></p><p class="fine">Only the year and provider above apply here. The separate operations workbook has no province, service or issue breakdown.</p>
+<p id="opsFor"></p><p class="fine">Only the year and first provider above apply here. The separate operations workbook has no province, service or issue breakdown.</p>
 <p id="elapsed"></p>
 <details id="opsDetail"><summary>See recorded statuses, stages and timing method</summary>
 <p>Each row counts once, including pending cases and repeated complaint references. A conclusion can include closure without resolution. These rows cannot be linked to particular issues above.</p>

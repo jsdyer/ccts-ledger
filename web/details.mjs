@@ -1,6 +1,7 @@
+import {issueGroup,issuePair,pairCsv} from './issue-pair.mjs';
 import {$,el,select,bars,data,download,toCsv,number} from './ui.mjs?v=scale3';
 
-const dims=['ip','place','line'], filters=[...dims,'scope','topic'];
+const dims=['ip','place','line'], filters=[...dims,'with','scope','topic'];
 const sum=values=>values.reduce((a,b)=>a+b,0);
 const ranked=obj=>Object.entries(obj).sort((a,b)=>b[1]-a[1]);
 const options=names=>[...new Set(names)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'en')).map(v=>[v,v]);
@@ -38,23 +39,77 @@ const networks=new Map([
  ['Vidéotron',[5769,'Vidéotron']],['Vidéotron ltée/Videotron Ltd',[5769,'Vidéotron']],
  ['Beanfield',[21949,'Beanfield']],['Beanfield Metroconnect',[21949,'Beanfield']]
 ]);
+const rounded=n=>n>0 && n<0.005?'<0.01':n.toFixed(2);
+function showPair(d) {
+ const filters=Object.fromEntries(['ip','with','place','line','scope'].map(key=>[key,$(key).value]));
+ const pair=issuePair(d,filters);
+ $('pair').hidden=!pair;
+ if(!pair)return;
+ const {groups,rows}=pair;
+ const keys=['A','B','All'];
+ $('pairFilters').textContent=[$('iy').selectedOptions[0].text,filters.place||'All locations',filters.line||'All services',filters.scope].join(' · ');
+ $('pairTotals').replaceChildren(...groups.map((group,i)=>{
+  const col=el('div');
+  col.append(el('strong',group.provider ? keys[i]+' · '+group.provider : 'All providers'),
+    el('span',number(group.total)+' issues'),el('span',number(group.references)+' distinct references'));
+  return col;
+ }));
+ $('pairResult').hidden=!rows.length;
+ $('pairStatus').textContent=!rows.length?'No comparison available. Each provider needs matching issue rows.':
+  rows[0].gap===0?'The two issue mixes are identical.':
+  'Largest difference · '+rows[0].topic[1]+' · '+rounded(rows[0].gap)+' percentage points higher for '+groups[rows[0].delta>0?0:1].provider;
+ if(!rows.length)return;
+ const more=$('pairMore');
+ function draw(expanded) {
+  $('pairRows').replaceChildren(...rows.slice(0,expanded?rows.length:5).map(row=>{
+   const item=el('li'),head=el('div',undefined,'issueLine'),values=el('div',undefined,'pairGrid');
+   const title=el('span');
+   title.append(el('strong',row.topic[1]),' · '+row.topic[0]);
+   head.append(title,el('strong',row.delta===0?'Equal shares':rounded(row.gap)+' pts higher for '+(row.delta>0?'A':'B')));
+   row.shares.forEach((share,i)=>{
+    const col=el('div');
+    col.append(el('span',keys[i]),el('strong',rounded(share)+'%'),el('small',number(row.counts[i])+(row.counts[i]===1?' row':' rows')));
+    values.append(col);
+   });
+   item.append(head,values);
+   return item;
+  }));
+  more.hidden=rows.length<=5;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?'Show five largest differences':'Show all '+rows.length+' topics';
+  more.onclick=()=>draw(!expanded);
+ }
+ draw(false);
+ $('pairExport').onclick=()=>download('ccts-comparison-'+d.year+'.csv',toCsv(pairCsv(d,filters,pair)));
+}
+
 function networkLink(){
- const match=networks.get($('ip').value);
+ const a=networks.get($('ip').value),b=networks.get($('with').value);
+ const both=a && b && a[0]!==b[0];
+ const match=a||b;
  $('networkNote').hidden=!match;
  if(!match)return;
- const [asn,name]=match;
- $('networkLink').textContent='See '+name+' (AS'+asn+') in ISP Report Card';
- $('networkLink').href='https://coolcode.ca/ispreportcard/?asn='+asn+'#explorer';
+ const params=new URLSearchParams({asn:match[0]});
+ if(both){
+  params.set('peer',b[0]);
+  for(const key of ['iy','place','line','scope'])params.set(key,$(key).value);
+ }
+ const label=([asn,name])=>name+' (AS'+asn+')';
+ $('networkLink').textContent='See '+(both?label(a)+' and '+label(b):label(match))+' in ISP Report Card';
+ $('networkLink').href='https://coolcode.ca/ispreportcard/?'+params+'#explorer';
 }
 
 function render(d,expanded=false){
+ const provider=$('ip').value,second=$('with');
+ second.disabled=!provider;
+ for(const option of second.options)option.disabled=Boolean(provider && option.value===provider);
+ if(!provider || second.value===provider)second.value='';
+ $('soloTitle').hidden=!second.value;
+ $('soloTitle').textContent='Explore '+provider;
  networkLink();
- const group=all=>{
-  const indexes=dims.map((id,i)=>d.dimensions[i].indexOf(all&&id==='ip'?'':$(id).value));
-  return d.groups[[$('scope').value,...indexes].join(':')]||[0,{}];
- };
- const [distinct,counts]=group(false),[,peers]=group(true);
- const total=sum(Object.values(counts)),base=sum(Object.values(peers));
+ showPair(d);
+ const group=name=>issueGroup(d,name,$('place').value,$('line').value,$('scope').value);
+ const {references:distinct,counts,total}=group(provider),{counts:peers,total:base}=group('');
  const categories=new Map();
  for(const [id,n] of Object.entries(counts)){
   const [category]=d.topics[id];
@@ -119,7 +174,9 @@ export function start(index){
    current=d;
    const defaults=['All providers','All locations','All services'];
    dims.forEach((id,i)=>select(id,[['',defaults[i]],...options(i?d.dimensions[i]:[...d.dimensions[i],...Object.keys(d.operations)])]));
-   for(const key of [...dims,'scope'])choose(key,params.get(key));
+   select('with',[['','No second provider'],...options(d.dimensions[0])]);
+   for(const key of [...dims,'scope','with'])choose(key,params.get(key));
+   if($('with').value && (!$('ip').value || $('ip').value===$('with').value))invalid=true;
    $('rawIssues').href=d.sources.issues;$('rawOps').href=d.sources.operational;
    $('topic').value='';render(d);
    if(params.get('topic')){choose('topic',params.get('topic'));render(d);}
@@ -137,6 +194,7 @@ export function start(index){
   if(example){$('place').value='British Columbia';$('line').value='Wireless';}
   note('');render(current);
  }
+ $('pairExample').onclick=()=>load(new URLSearchParams({iy:2025,ip:'TELUS Communications Inc.',with:'Rogers/Shaw',place:'British Columbia',line:'Internet',scope:'In-mandate'}));
  $('resetIssues').onclick=()=>reset(false);$('example').onclick=()=>reset(true);
  const open=()=>load(new URLSearchParams(location.search));
  window.addEventListener('popstate',open);open();

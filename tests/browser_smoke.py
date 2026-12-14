@@ -53,6 +53,34 @@ def main():
                     issues = list(csv.DictReader(stream))
                 assert all(r["category"] == "Billing" and r["attribution"] == snapshot["attribution"] for r in issues)
                 assert issues[0]["rows"] == "229" and issues[0]["allCategoriesTotal"] == "1277"
+                page.select_option("#with","Rogers/Shaw")
+                assert '4.34 percentage points' in page.inner_text('#pairStatus')
+                assert '1,277 issues' in page.inner_text('#pairTotals') and '513 distinct' in page.inner_text('#pairTotals')
+                assert "Billing" == page.input_value("#topic")
+                page.click("#pairExample")
+                page.wait_for_selector('#pairStatus:has-text("6.06 percentage points")')
+                assert 'asn=852&peer=812' in page.get_attribute('#networkLink','href')
+                assert "4.39%" in page.inner_text('#pairRows') and "10.45%" in page.inner_text('#pairRows')
+                page.goto(page.locator("#permalink").evaluate("a=>a.href"))
+                page.wait_for_selector('#pair')
+                assert page.input_value('#with')=='Rogers/Shaw'
+                page.set_viewport_size({'width':320,'height':860})
+                page.click("#pairMore")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                with page.expect_download() as download:
+                    page.click("#pairExport")
+                with download.value.path().open(encoding="utf-8", newline="") as stream:
+                    pairs = list(csv.DictReader(stream))
+                assert len(pairs)==page.locator("#pairRows li").count()>5
+                assert pairs[0]["issueRowsA"]==pairs[0]["issueRowsB"]=="74"
+                assert pairs[0]["attribution"]==snapshot["attribution"]
+                page.set_viewport_size({'width':1280,'height':1000})
+                page.select_option('#iy','2024')
+                page.wait_for_selector('#detail')
+                assert page.locator('#pair').is_hidden() and page.input_value('#with')==''
+                assert 'unavailable' in page.inner_text('#loadIssues')
+                page.select_option('#iy','2025')
+                page.wait_for_selector('#detail')
                 page.click("#resetIssues")
                 assert not page.is_visible('#networkNote')
                 page.select_option("#scope", "Out-of-mandate")

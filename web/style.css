@@ -53,3 +53,28 @@ header nav { padding-block: .6rem; gap: .5rem; }
 .hero p { font-size: 1rem; margin-block: .45rem; }
 .hero #edition { margin-top: .45rem; font-size: .9rem; }
 main { padding-top: .8rem; }
+
+#pair {border-block:1px solid var(--line);margin:1rem 0;padding-bottom:.8rem}
+.pairGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;font-variant-numeric:tabular-nums}
+.pairGrid>* {overflow-wrap:anywhere;border-top:3px solid var(--accent);padding:.38rem .6rem;background:#f5f4fe}
+.pairGrid>:nth-child(2) {border-color:#286a5b;background:#eff8f4}
+.pairGrid>:last-child {border-color:#946012;background:#fffaed}
+#pairTotals {margin-top:.9rem}
+#pairTotals>* {display:grid;align-content:start;gap:.16rem}
+#pairTotals span {font-size:.94rem}
+#pairStatus {color:var(--accent);font-weight:700;font-size:1.1rem}
+#pairRows {padding:0;list-style:none}
+#pairRows li {margin:1.15rem 0}
+#pairRows .issueLine {margin-bottom:.45rem}
+#pairRows .pairGrid>* {display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap;border-top-width:1px}
+#pairRows small {margin-left:auto}
+#pair details {margin-top:.55rem}
+@media(max-width:680px) {
+ #pairTotals {grid-template-columns:1fr}
+ #pairTotals>* {display:flex;flex-wrap:wrap;gap:.15rem .5rem}
+ #pairTotals strong {flex-basis:100%}
+ #pairTotals span {font-size:.86rem}
+ #pairRows .pairGrid {gap:.2rem}
+ #pairRows .pairGrid>* {display:grid;gap:.08rem;padding:.35rem .12rem;text-align:center;font-size:.88rem}
+ #pairRows small {margin:auto}
+}
