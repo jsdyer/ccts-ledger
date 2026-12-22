@@ -183,6 +183,30 @@ def main():
                     page.wait_for_selector('#world-ready')
                     assert page.inner_text('#world-chart')==before
                     page.click("#canada-tab")
+                # Open static pages through ordinary links, then check the exact workbook selection.
+                profiles = {
+                    "bell": ("Bell Canada", "Bell", "Internet"),
+                    "telus": ("TELUS Communications Inc.", "TELUS", "Wireless"),
+                    "rogers-shaw": ("Rogers/Shaw", "Rogers/Shaw", "Internet"),
+                    "public-mobile": ("Public Mobile", "Public Mobile", "Wireless")
+                }
+                for slug, (name, brand, service) in profiles.items():
+                    page.click(f'.providers a[href="./providers/{slug}/"]')
+                    page.wait_for_selector("#mix")
+                    assert page.locator("#mix li").count() == 5
+                    assert name.split()[0] in page.inner_text("h1")
+                    for width in [320, 390, 960, 1280]:
+                        page.set_viewport_size({"width": width, "height": 880})
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (slug, width)
+                        if slug == "rogers-shaw" and width in (390, 1280):
+                            page.screenshot(path=str(screenshots / f"{slug}-{width}.png"), full_page=True)
+                    page.click(".open-issues")
+                    page.wait_for_selector("#detail")
+                    assert page.input_value("#iy") == "2025"
+                    assert page.input_value("#ip") == name
+                    assert page.input_value("#line") == service
+                    assert page.input_value("#brand") == brand
+                    assert page.input_value("#period") == "2025"
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: published records, interactive filters and mobile layout")

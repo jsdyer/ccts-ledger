@@ -48,5 +48,23 @@
         ]
       }
     ]
-  }
+  },
+  "use_cases": [
+    {
+      "title": "Public Mobile complaints and contract changes",
+      "path": "providers/public-mobile/"
+    },
+    {
+      "title": "Rogers/Shaw internet termination fees",
+      "path": "providers/rogers-shaw/"
+    },
+    {
+      "title": "TELUS complaint growth and wireless billing",
+      "path": "providers/telus/"
+    },
+    {
+      "title": "Bell Canada complaint timelines and refunds",
+      "path": "providers/bell/"
+    }
+  ]
 }

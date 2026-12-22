@@ -51,6 +51,39 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CCTS data credit"):
             build(self.root)
 
+    def test_provider_reports_are_self_contained_and_linked(self):
+        build(self.root)
+        site = self.root / "dist"
+        landing = (site / "index.html").read_text()
+        # Independently counted from the 2024–25 CCTS workbooks.
+        expected = {
+            'public-mobile': ['475 of 915', 'at least 246', 'Day 128', '58.2%'],
+            'rogers-shaw': ['409 of 3,826', '75 times in 4,866', 'Day 69', '4,855', '705'],
+            'bell': ['287 of 2,234', '44 days', 'Day 103', '3,819'],
+            'telus': ['837 of 4,814', '7.0 percentage points', 'Day 61', '4,471'],
+        }
+        for slug, checks in expected.items():
+            path = f'providers/{slug}/'
+            self.assertIn(f'href="./{path}"', landing)
+            page = (site / path / 'index.html').read_text()
+            for value in checks:
+                self.assertIn(value, page, slug)
+            self.assertEqual(page.count('<h1>'), 1)
+            self.assertIn(f'rel="canonical" href="https://coolcode.ca/ccts-ledger/{path}"', page)
+            self.assertEqual(page.count('/assets/tool-metrics.js'), 1)
+            self.assertIn(credited({})['attribution'], page)
+            self.assertNotIn('noindex', page)
+            self.assertNotIn('summary-2025.json', page)
+            for other in expected.keys() - {slug}:
+                self.assertIn(f'href="../../providers/{other}/"', page)
+
+    def test_unreviewed_case_path_cannot_escape_site(self):
+        cases = metadata(self.root)['use_cases']
+        cases[0]['path'] = '../outside/'
+        self.edit(use_cases=cases)
+        with self.assertRaisesRegex(ValueError, "provider report links"):
+            build(self.root)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

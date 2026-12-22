@@ -1,0 +1,43 @@
+body {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hero {padding-block:1.7rem 1rem}
+.hero .overline {color:#53467d;font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em}
+.hero .dek {font-size:clamp(1.1rem,2vw,1.32rem);line-height:1.45;margin:1rem 0;max-width:64ch}
+.jumps a {margin-inline:.15rem}
+.finding {border-inline-start:4px solid #286a5b;padding-left:clamp(.8rem,3vw,1.7rem);margin:1.4rem 0 .4rem}
+p {max-width:80ch;margin:.65rem 0}
+h2 {font-size:clamp(1.6rem,2.55vw,2.12rem)}
+h3 {font:700 1.06rem/1.25 system-ui,sans-serif;margin:0}
+.columns {grid-template-columns:1fr 1fr;align-items:start;gap:1.2rem}
+.paper {padding:clamp(1rem,2vw,1.6rem)}
+.key,.category,dt {font-size:.9rem;color:#4b4966}
+ol,ul,dl {padding:0;margin:1rem 0;list-style:none}
+li {border-top:1px solid var(--line);padding:.95rem 0}
+li.focus {border-color:var(--accent);background:#f4f2ff;margin-inline:-.7rem;padding-inline:.7rem}
+.bar {position:relative;margin:.55rem 0;background:var(--wash);height:.7rem}
+.bar i {display:block;background:var(--accent);height:100%}
+.bar b {position:absolute;top:-.15rem;height:1rem;background:#946012;width:3px;box-shadow:0 0 0 1px white}
+.shares,dl {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .65rem;font-size:.9rem}
+.shares strong {color:var(--accent);font-size:1rem}
+.shares span+span strong {color:#774d0f}
+li a {font-weight:650}
+dl {margin:.45rem 0 0}
+dt {font-size:.82rem}
+dd {margin:0;font-weight:700;font-size:1rem}
+.times {background:#e8f5f0;padding:.75rem;margin:1rem 0;color:#184d40}
+.times dd {font-size:1.25rem}
+.providers {margin-top:1.1rem}
+footer {padding:1rem;background:var(--wash)}
+footer p {margin:auto;text-align:center}
+@media(max-width:920px) {
+  .columns {grid-template-columns:1fr;gap:0}
+  .hero {padding-block:1.2rem .5rem}
+}
+@media(max-width:570px) {
+  dl {display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem .25rem}
+  .times dd {font-size:1rem}
+}
+@media print {
+  .columns {display:block}
+  li,.times {break-inside:avoid}
+  .bar,.times {print-color-adjust:exact}
+}

@@ -5,7 +5,7 @@
 [Contains information licensed by CCTS under its data license.](https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence)
 
 <!-- coolcode:guide -->
-Compare TELUS and Rogers/Shaw in British Columbia in 2024–25. Both had 74 in-mandate internet termination fee issues. That was 4.39% of TELUS issues and 10.45% of Rogers/Shaw issues. Switch to wireless to find a different leading gap. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to compare their related networks in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history.
+Open the Public Mobile report to see how CCTS could conclude 558 complaints while accepting only 312 in 2024–25. Compare TELUS and Rogers/Shaw in British Columbia in the same year. Both had 74 in-mandate internet termination fee issues. That was 4.39% of TELUS issues and 10.45% of Rogers/Shaw issues. Switch to wireless to find a different leading gap. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to compare their related networks in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history.
 <!-- /coolcode:guide -->
 
 [Try the BC wireless example](https://coolcode.ca/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&place=British+Columbia&line=Wireless#issues). The monthly collector groups each issues workbook by scope, provider, province and service, counting distinct complaint references again for each combination. Never sum these overlapping reference counts. Shares use all matching issue rows across categories. The benchmark includes the selected provider. Workbook names follow each annual edition.
@@ -23,6 +23,19 @@ Use the two official .xlsx download links to get the selected year’s workbooks
 [Annual and mid-year report directory](https://www.ccts-cprst.ca/codes-stats-and-reports/ccts-reports/annual-and-mid-year-reports/). The monthly import checks for new completed annual editions, validates the report layout and stores factual comparisons. Install lxml and openpyxl and run `python scripts/refresh.py` to refresh the public table.
 
 The saved [comparison data](web/data/index.json) includes the CCTS statement and licence URL. Each leading-provider CSV row keeps the original six fields followed by the report dates, provider table URL, attribution and licence URL. Keep the credit with any permitted reuse and consult the licence under Open Data. The monthly import preserves these fields through `scripts/attribution.py`.
+
+## 2024–25 provider reports
+
+Four permanent pages answer different questions for a single Canadian report period.
+
+- [Public Mobile](https://coolcode.ca/ccts-ledger/providers/public-mobile/) shows why 558 concluded and 312 accepted imply at least 246 cases accepted earlier. Contract changes and missing credits can appear in the same complaint.
+- [Rogers/Shaw](https://coolcode.ca/ccts-ledger/providers/rogers-shaw/) compares internet and wireless termination-fee shares and keeps earlier annual brand rows separate.
+- [TELUS](https://coolcode.ca/ccts-ledger/providers/telus/) distinguishes the change in accepted volume from the change in its share of all accepted complaints.
+- [Bell Canada](https://coolcode.ca/ccts-ledger/providers/bell/) compares median and 90th percentile completion times. Its internet billing issues have no linked complaint outcomes.
+
+The static build reads the 2023–25 annual tables and 2025 workbook summary in `web/data/`. A later report can appear in the explorer without silently changing these dated analyses. Run the existing monthly refresh or `python3 scripts/refresh.py` with the dependencies above, review any changes to source counts, run the checks below, then push to main. Check the four direct links after Pages publishes and confirm each link back to the explorer preselects the matching provider and service. The catalogue in jsdyer.github.io mirrors the `use_cases` entries for the central sitemap and directory.
+
+To add a report, register the exact brand, workbook provider, service and a topic among its five most frequent in-mandate issues in `scripts/profiles.py`, write a specific interpretation in `story`, and add the same path in `tool.json` and the catalogue. Check the new result against the two workbooks, add coverage in `tests/test_build.py` and `tests/browser_smoke.py`, and preserve the credit. Report pages need no uploads. The official form and source links open the publisher’s site.
 
 ## Development
 

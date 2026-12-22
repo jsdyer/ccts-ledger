@@ -2,6 +2,7 @@
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
 from attribution import NOTICE, LICENCE, credited
+from profiles import publish_profiles, validate_cases
 import gzip
 import json
 from pathlib import Path
@@ -16,10 +17,11 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
-    required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
+    required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info", "use_cases"}
     if not isinstance(tool, dict) or set(tool) != required:
         raise ValueError("tool.json has missing or unknown fields")
-    for key in required - {"tags", "data_info"}:
+    validate_cases(tool["use_cases"])
+    for key in required - {"tags", "data_info", "use_cases"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
             raise ValueError(f"tool.json: {key} must be a nonempty string")
     if not SLUG.fullmatch(tool["id"]) or tool["url"] != f'/{tool["id"]}/' or tool["hosting"] != "project":
@@ -58,6 +60,7 @@ def build(root=ROOT):
         snapshot = json.loads((stage / "data/index.json").read_text(encoding="utf-8"))
         if snapshot != credited(snapshot):
             raise ValueError("Missing or changed CCTS data credit")
+        summaries = {}
         for edition in snapshot['editions']:
             packed = stage / 'data' / f"summary-{edition['year']}.json.gz"
             content = gzip.decompress(packed.read_bytes())
@@ -66,6 +69,9 @@ def build(root=ROOT):
                 raise ValueError('Check CCTS summary period, sources and credit')
             packed.with_suffix('').write_bytes(content)
             packed.unlink()
+            summaries[edition['year']] = table
+        cases = publish_profiles(stage, tool, snapshot, summaries)
+        page = page.replace("{{PROVIDER_LINKS}}", cases)
         page = page.replace("{{CCTS_NOTICE}}", escape(NOTICE)).replace("{{CCTS_LICENSE}}", escape(LICENCE))
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
