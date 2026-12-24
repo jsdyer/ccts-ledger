@@ -1,3 +1,4 @@
+import {billControls, openBills, showBills} from './bills.mjs';
 import {issueGroup,issuePair,pairCsv} from './issue-pair.mjs';
 import {$,el,select,bars,data,download,toCsv,number} from './ui.mjs?v=scale3';
 
@@ -25,6 +26,11 @@ function share(){
  for(const key of ['iy',...filters])if($(key).value)params.set(key,$(key).value);
  $('permalink').href='?'+params+'#issues';
  const url=new URL(location.href);
+ const bill=$('bill-topic').value,basis=$('bill-switch').dataset.basis;
+ if(url.searchParams.has('bill') || bill!=='price' || basis!=='count' || location.hash==='#bills'){
+  url.searchParams.set('bill',bill);
+  url.searchParams.set('basis',basis);
+ }
  if(url.searchParams.get("view")==="international")return;
  for(const key of ['iy',...filters])url.searchParams.delete(key);
  for(const [key,value] of params)url.searchParams.set(key,value);
@@ -99,7 +105,13 @@ function networkLink(){
  $('networkLink').href='https://coolcode.ca/ispreportcard/?'+params+'#explorer';
 }
 
-function render(d,expanded=false){
+function render(d,expanded,categoryToShow){
+ const receipt=showBills(d,line=>{
+  $('ip').value='';$('with').value='';$('line').value=line;$('scope').value='In-mandate';
+  render(d,undefined,'Billing');
+  $('billing-rows').focus({preventScroll:true});
+  $('billing-rows').scrollIntoView();
+ });
  const provider=$('ip').value,second=$('with');
  second.disabled=!provider;
  for(const option of second.options)option.disabled=Boolean(provider && option.value===provider);
@@ -116,23 +128,35 @@ function render(d,expanded=false){
   categories.set(category,(categories.get(category)||0)+n);
  }
  select('topic',[['','All categories'],...[...categories].sort((a,b)=>b[1]-a[1]).map(([c,n])=>[c,c+' · '+number(n)])]);
+ if(categoryToShow && categories.has(categoryToShow))$('topic').value=categoryToShow;
  share();timing(d);
  $('hasIssues').hidden=!total;
  $('issueCount').textContent=total?number(total)+' issues across '+number(distinct)+' distinct complaint references.':
    'No matching issues in this workbook. Try another service, place or scope.';
+ $('billing-rows').textContent='Most common issues';
+ $('billing-return').hidden=true;
  if(!total)return;
  const compare=Boolean($('ip').value),category=$('topic').value;
  const rows=ranked(counts).filter(([id])=>!category||d.topics[id][0]===category);
  $('denominator').textContent='Each bar shows the share of all '+number(total)+' matching issues, across every category. '+
   (compare?'The gold marker shows all providers combined with the same filters ('+number(base)+' issues). ':'')+
   'These shares describe the mix of issues. Provider size and the chance of a customer complaining cannot be inferred.';
+ const drilling=location.hash==='#billing-rows' && category==='Billing' && !provider && $('scope').value==='In-mandate'
+  && receipt?.rows.some(r=>r.line===$('line').value && r.n);
+ if(drilling){
+  $('billing-return').hidden=false;
+  $('billing-rows').textContent=['Billing · '+$('line').value,$('place').value||'All locations',$('iy').selectedOptions[0].text].join(' · ');
+ }
+ if(expanded===undefined)expanded=drilling && rows.findIndex(([id])=>Number(id)===receipt.id)>=6;
  const cards=rows.slice(0,expanded?rows.length:6).map(([id,n])=>{
   const [cat,name]=d.topics[id],other=peers[id]||0;
   const card=el('div',undefined,'issueRow'),track=el('div',undefined,'track'),fill=el('i',undefined,'fill');
+  const highlighted=drilling && Number(id)===receipt.id;
+  if(highlighted)card.classList.add('bill-focus');
   fill.style.width=(100*n/total)+'%';track.append(fill);
   const line=el('div',undefined,'issueLine');
   const title=el('span');title.append(el('strong',name),' · '+cat);
-  line.append(title,el('span',number(n)+' · '+pct(n,total)));
+  line.append(title,el('span',number(n)+' · '+(highlighted?rounded(n*100/total)+'%':pct(n,total))));
   card.append(line,track);
   if(compare){
    const mark=el('i',undefined,'benchmark');mark.style.left=(100*other/base)+'%';track.append(mark);
@@ -155,10 +179,14 @@ export function start(index){
  select('iy',years.map(e=>[String(e.year),(e.year-1)+'–'+e.year]));
  $('newRelease').hidden=years[0].year>=2026;
  let request=0,current;
- const note=text=>{$('loadIssues').textContent=text;};
+ const note=text=>{
+  $('loadIssues').textContent=text;
+  $('bill-alert').textContent=text;
+  $('bill-alert').hidden=!text;
+ };
  async function load(params){
   const serial=++request;
-  let invalid=false;
+  let invalid=!openBills(params);
   function choose(id,value){
    const s=$(id),match=[...s.options].some(o=>o.value===value);
    if(!match&&value)invalid=true;
@@ -166,6 +194,10 @@ export function start(index){
   }
   choose('iy',params.get('iy'));
   const year=$('iy').value;
+  $('bill-result').hidden=true;
+  $('bill-title').textContent='Loading this report year…';
+  $('bill-place').disabled=true;
+  $('bill-topic').disabled=true;
   $('detail').hidden=true;note('Opening issue totals…');
   try{
    const d=await data('./data/summary-'+year+'.json?v='+index.retrieved);
@@ -182,12 +214,21 @@ export function start(index){
    if(params.get('topic')){choose('topic',params.get('topic'));render(d);}
    note(invalid?'A selection is unavailable in this edition. Check the filters shown.':'');
    $('detail').hidden=false;
-   if(['#issues','#comparison','#private','#timing'].includes(location.hash)&&serial===1)$(location.hash.slice(1)).scrollIntoView();
+   $('bill-place').disabled=false;
+   $('bill-topic').disabled=false;
+   if(['#issues','#comparison','#private','#timing','#bills','#billing-rows'].includes(location.hash)&&serial===1)$(location.hash.slice(1)).scrollIntoView();
   }catch{
-   if(serial===request)note('Could not load these totals. Reload, try another year or use a workbook below.');
+   if(serial===request){
+    $('bills').hidden=true;
+    note('Could not load these totals. Reload, try another year or use a workbook below.');
+   }
   }
  }
- $('iy').onchange=()=>load(new URLSearchParams(['iy',...filters].map(k=>[k,$(k).value])));
+ $('iy').onchange=()=>load(new URLSearchParams([
+   ...['iy',...filters].map(k=>[k,$(k).value]),
+   ['bill',$('bill-topic').value],['basis',$('bill-switch').dataset.basis]
+ ]));
+ billControls($('iy').onchange,()=>{note('');render(current);});
  for(const key of filters)$(key).onchange=()=>{note('');render(current);};
  function reset(example){
   for(const key of filters)$(key).selectedIndex=0;

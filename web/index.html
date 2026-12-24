@@ -1,12 +1,13 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=pair1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Telecom Complaint Statistics by Provider · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./complaints.svg"><meta name="theme-color" content="#342c67"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=bills1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ccts-ledger/">
 <meta property="og:title" content="CCTS Ledger · Canadian telecom complaints by provider">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://coolcode.ca/ccts-ledger/">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="./international.css">
+<link rel="stylesheet" href="./bills.css">
 <script type="module" src="./international.mjs"></script>
-</head><body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to records</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Project guide ↗</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p><div id="edition" role="status">Opening records…</div></div></header><main id="main">
+</head><body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to records</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Project guide</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>Why do Canadians complain about phone, internet and TV service?</p><div id="edition" role="status">Opening records…</div></div></header><main id="main">
 <p class="credit"><a id="data-credit" href="{{CCTS_LICENSE}}">{{CCTS_NOTICE}}</a></p>
 <div class="ledger-nav" id="ledger-nav" role="group" aria-label="Choose a ledger view" hidden>
   <button id="canada-tab" type="button" aria-controls="domestic" aria-pressed="true">Canada</button>
@@ -48,6 +49,40 @@
   </div>
 </section>
 <div id="domestic">
+<section id="bills" hidden aria-labelledby="bills-heading">
+  <div class="bill-choices">
+    <h2 id="bills-heading">Which bill drew more pushback?</h2>
+    <label>Pick a billing issue<select id="bill-topic"></select></label>
+    <div class="bill-controls">
+      <label>August to July<select id="bill-year"></select></label>
+      <label>Location<select id="bill-place"></select></label>
+    </div>
+    <p>All providers. Year and location also apply below under complaint topics.</p>
+    <p id="bill-alert" role="status" hidden></p>
+  </div>
+  <div class="bill-receipt">
+    <p id="bill-title" role="status"></p>
+    <div id="bill-result">
+      <div id="bill-switch" role="group" aria-label="Compare billing issues by" data-basis="count">
+        <button type="button" data-basis="count" aria-pressed="true">Issue count</button>
+        <button type="button" data-basis="share" aria-pressed="false">Share of issues</button>
+      </div>
+      <div id="bill-bars"></div>
+      <p id="bill-scale"></p>
+      <p id="bill-explain"></p>
+      <p id="bill-small" hidden>At least one service has fewer than 100 issues here. A few reports can have a big effect on its share.</p>
+      <p>Each share uses <strong>all issues</strong> CCTS could consider for that service. One complaint can raise several issues. The chart cannot tell you a customer’s chances of having a problem.</p>
+      <div class="bill-foot">
+        <details><summary>Check the numbers</summary>
+          <p>CCTS stands for the Commission for Complaints for Telecom-television Services. On the second sheet of its <a id="bill-source">issues workbook (.xlsx)</a>, filter Scope to In-mandate, then apply the selected location under Province. Leave all providers in.</p>
+          <p>For each Line of Business, count rows with Primary Category “Billing” and Issue (Rolled-Up) “<strong id="bill-name"></strong>”. Divide by every row for that service across all categories and multiply by 100. Wireless includes mobile phone service. Small totals can make shares jump.</p>
+          <button type="button" id="bill-download">Download comparison (CSV)</button>
+        </details>
+        <a id="bill-link">Link to this chart</a>
+      </div>
+    </div>
+  </div>
+</section>
 <p class="jumps"><a href="#issues">Complaint topics</a> · <a href="#timing">Time to conclusion</a> · <a href="#comparison">Compare leading providers</a> · <a href="#private">Explore a city</a></p>
 <div class="providers"><strong>2024–25 provider reports</strong> {{PROVIDER_LINKS}}</div>
 <section id="issues" class="paper">
@@ -85,7 +120,8 @@
 <p id="issueCount" role="status"></p>
 <div id="hasIssues">
 <label>Explore a category<select id="topic"></select></label>
-<h3>Most common issues</h3>
+<h3 id="billing-rows" tabindex="-1">Most common issues</h3>
+<p id="billing-return" hidden><a href="#bills">↑ Back to all three services</a></p>
 <p id="denominator" class="fine"></p>
 <div id="rank"></div>
 <button id="moreIssues" aria-expanded="false">Show all issues</button>

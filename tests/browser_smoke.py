@@ -35,6 +35,65 @@ def main():
                 page.wait_for_selector("#detail")
                 page.select_option("#iy", "2025")
                 page.wait_for_function("document.querySelector('#issueCount').textContent.includes('43,397') && !document.querySelector('#detail').hidden")
+                # Switching from counts to shares changes the leading service.
+                assert "Wireless had the most" in page.inner_text("#bill-title")
+                assert "About 9 in 100" in page.inner_text("#bill-explain")
+                assert page.locator(".bill-rule span").first.evaluate("n=>n.style.width") == "100%"
+                page.locator('#bill-switch [data-basis="share"]').press("Enter")
+                assert page.locator(".bill-rule span").last.evaluate("n=>n.style.width") == "100%"
+                assert "9.42% (574 of 6,092)" in page.inner_text("#bill-bars")
+                assert page.get_attribute("#bill-link", "href") == "?iy=2025&bill=price&basis=share#bills"
+                page.goto(page.locator('#bill-link').evaluate("n=>n.href"))
+                page.wait_for_selector('#bills')
+                assert page.get_attribute('#bill-switch button:last-child','aria-pressed') == 'true'
+                page.locator("#bills").screenshot(path=str(screenshots / 'bill-comparison.png'))
+                page.click('.bill-foot summary')
+                assert page.get_attribute('#bill-source','href') == page.get_attribute('#rawIssues','href')
+                with page.expect_download() as receipt:
+                    page.click("#bill-download")
+                with receipt.value.path().open(encoding='utf-8',newline='') as stream:
+                    saved=list(csv.DictReader(stream))
+                assert len(saved)==3 and saved[2]['issueRows']=='574'
+                assert saved[2]['attribution']==snapshot['attribution']
+                page.click('.bill-foot summary')
+                page.locator("#bill-bars a").last.press("Enter")
+                page.wait_for_selector(".bill-focus")
+                assert '574' in page.inner_text('.bill-focus')
+                assert page.input_value('#line')=='TV' and page.input_value('#topic')=='Billing'
+                assert page.evaluate('document.activeElement.id')=='billing-rows'
+                page.reload()
+                page.wait_for_selector(".bill-focus")
+                assert '574' in page.inner_text('.bill-focus')
+                page.click('#billing-return a')
+                page.wait_for_selector('#detail')
+                page.set_viewport_size({"width":320,"height":820})
+                page.select_option('#bill-topic','credit')
+                page.select_option('#bill-place','British Columbia')
+                assert page.input_value('#place')=='British Columbia'
+                page.select_option('#bill-year','2024')
+                page.wait_for_function("document.querySelector('#bill-bars').textContent.includes('398 of 3,624')")
+                assert page.input_value('#iy')=='2024' and page.input_value('#bill-topic')=='credit'
+                assert page.get_attribute('#bill-switch button:last-child','aria-pressed')=='true'
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.select_option('#bill-place','Nunavut')
+                assert 'No issue rows' in page.inner_text('#bill-bars')
+                assert page.is_visible('#bill-small')
+                assert page.locator('#bill-bars a').count()==1
+                page.select_option('#bill-place','')
+                page.select_option('#bill-topic','rental')
+                page.select_option('#bill-year','2025')
+                page.wait_for_selector('#detail')
+                page.locator('#bill-bars a').first.click()
+                assert page.input_value('#line')=='Wireless'
+                assert 'Rental equipment' in page.inner_text('.bill-focus')
+                assert page.get_attribute('#moreIssues','aria-expanded')=='true'
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width":1280,"height":1000})
+                page.goto(page.url.split("?")[0]+"?iy=2025&bill=not-a-topic#bills")
+                page.wait_for_selector('#bill-alert')
+                assert 'unavailable' in page.inner_text('#bill-alert')
+                assert page.input_value('#bill-topic')=='price'
+                page.click('#resetIssues')
                 assert "36 days" in page.inner_text("#elapsed")
                 page.click("#example")
                 page.select_option("#ip", "TELUS Communications Inc.")

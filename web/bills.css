@@ -1,0 +1,93 @@
+/* An itemized bill. Keep the comparison legible even without colour. */
+#bills {
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,3.5fr);
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--accent);
+  scroll-margin-block:1rem;
+}
+.bill-choices,.bill-receipt {min-width:0;padding:clamp(1rem,2.4vw,1.65rem)}
+.bill-choices {
+  background:var(--accent);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1rem;
+  position:relative;
+}
+.bill-choices::after {
+  content:"";
+  position:absolute;
+  top:0;
+  right:-.45rem;
+  bottom:0;
+  width:.5rem;
+  background:linear-gradient(135deg,var(--accent) 25%,transparent 25%) 0 0 / 1rem 1rem,
+             linear-gradient(45deg,var(--accent) 25%,transparent 25%) 0 0 / 1rem 1rem;
+}
+.bill-choices h2 {margin:0;font-size:clamp(1.75rem,3.6vw,2.9rem);letter-spacing:-.025em}
+.bill-choices label {font-size:.94rem}
+.bill-choices select {font:500 1rem/1.3 Arial,"Liberation Sans",system-ui,sans-serif;width:100%;min-height:44px}
+.bill-choices select:focus-visible {outline-color:#ffd67a}
+.bill-choices p {font-size:.9rem;color:#e4e0ff;margin:0}
+#bill-alert {color:#fee4aa}
+.bill-controls {display:grid;gap:.9rem}
+#bill-title {font-size:clamp(1.1rem,2vw,1.33rem);font-weight:700;margin:0;color:var(--accent);line-height:1.3}
+#bill-switch {display:inline-flex;margin:.85rem 0 .15rem}
+#bill-switch button {font-size:.95rem;min-height:44px}
+#bill-switch button:focus-visible {z-index:1}
+#bill-switch button:first-child {border-radius:4px 0 0 4px}
+#bill-switch button:last-child {border-radius:0 4px 4px 0;border-left:none}
+#bill-switch button[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+#bill-switch button[aria-pressed=false]:hover {background:var(--wash)}
+.bill-row {margin-top:.7rem}
+.bill-row-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .65rem;font-variant-numeric:tabular-nums}
+.bill-row-head a {font-weight:700}
+.bill-row-head>span {margin-left:auto}
+.bill-row-head strong {font-size:1.1em}
+.bill-rule {height:.68rem;background:var(--wash);margin-top:.18rem}
+.bill-rule span {display:block;height:100%;background:var(--accent)}
+#bill-switch[data-basis=share] + #bill-bars .bill-rule span {background:#006859}
+#bill-switch [data-basis=share][aria-pressed=true] {background:#006859;border-color:#006859}
+#bill-scale,.bill-foot {font-size:.9rem;color:#494360}
+#bill-result p {margin:.55rem 0;line-height:1.43}
+#bill-result #bill-scale {margin:.75rem 0}
+.bill-foot {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6rem 1rem;border-top:1px dashed #9892ab;padding-top:.65rem;margin-top:.8rem}
+.bill-focus {outline:2px solid #20624d;padding:.55rem;background:#edf9f4}
+#billing-rows {scroll-margin-top:1rem}
+#billing-return {margin:.55rem 0}
+@media (max-width:800px) {
+  #bills {grid-template-columns:1fr}
+  .bill-choices {gap:.65rem}
+  .bill-controls {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.45rem}
+  .bill-choices::after {inset:auto 0 -.45rem;width:100%;height:.5rem;
+    background:linear-gradient(135deg,var(--accent) 25%,transparent 25%) 0 0 / 1rem 1rem,
+               linear-gradient(225deg,var(--accent) 25%,transparent 25%) 0 0 / 1rem 1rem}
+  .bill-choices h2 {font-size:clamp(1.55rem,5vw,2rem)}
+  .bill-row-head {font-size:.95rem}
+  .bill-choices select {padding:.35rem}
+  .bill-choices label,.bill-choices p {font-size:.85rem}
+}
+@media (max-width:479px) {
+  .bill-controls {grid-template-columns:1fr}
+  .bill-controls label {display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+  .bill-controls select {flex:1;max-width:66%}
+  #bill-switch button {font-size:.9rem;padding-inline:.5rem}
+  #bill-result p,.bill-row-head {font-size:.88rem}
+}
+@media print {
+  .bill-choices, #bill-switch button[aria-pressed=true] {color:black;background:white}
+  .bill-choices p {color:black}
+}
+#bill-explain {color:#174c40;font-weight:650}
+.bill-row-head a {padding:.18rem .3rem .18rem 0}
+@media (max-width:580px) {
+  .hero {padding-block:.6rem}
+  .hero p,.hero #edition,.credit {line-height:1.35}
+  .credit {font-size:.82rem;margin-top:0}
+  .ledger-nav {margin-bottom:.75rem}
+  #bill-title {font-size:1.05rem}
+  .bill-controls label {align-items:center}
+}
